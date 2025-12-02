@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+add_to_path() {
+    if [ -d "$1" ] && [[ ":$PATH:" != *":$1:"* ]]; then
+        PATH="$1:$PATH"
+    fi
+}
+
+export DEV_DIR=${DEV_DIR:="$HOME/dev"}
+export DEV_ENV_DIR="$DEV_DIR/env"
+export ENV_NAME="$(basename "$DEV_DIR")"
+
+add_to_path "$DEV_ENV_DIR"
+export PATH

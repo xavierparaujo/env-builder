@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+DEV_DIR=${DEV_DIR:="$HOME/dev"}
+DEV_ENV_DIR="$DEV_DIR/env"
+chmod -R +x $DEV_ENV_DIR
+cp $DEV_ENV_DIR/setup/.dev-envrc "$DEV_DIR/.envrc"
+direnv allow $DEV_DIR

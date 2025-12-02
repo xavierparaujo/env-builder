@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+add_to_path() {
+    if [ -d "$1" ] && [[ ":$PATH:" != *":$1:"* ]]; then
+        PATH="$1:$PATH"
+    fi
+}
+
+export PROJECT_ENV_DIR="$(dirname "$(readlink -f "$0")")"
+export PROJECT_DIR="$(dirname "$PROJECT_ENV_DIR")"
+export ENV_NAME="$(basename "$PROJECT_DIR")"
+
+add_to_path "$PROJECT_ENV_DIR"
+export PATH

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+remove_from_path() {
+    if [[ ":$PATH:" == *":$1:"* ]]; then
+        NEW_PATH=$(echo ":$PATH:" | sed "s|:$1:|:|g" | sed "s|::|:|g")
+        PATH=${NEW_PATH#:}
+        PATH=${PATH%:}
+    fi
+}
+
+remove_from_path "$PROJECT_ENV_DIR"
+export PATH
+
+unset PROJECT_ENV_DIR
+unset PROJECT_DIR
+unset ENV_NAME

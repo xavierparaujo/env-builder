@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+
+disable_all_envrcs() {
+    local start_dir="${1:-.}" # Default to current directory if no path is provided
+    
+    echo "Starting recursive search to disable .envrc files in: $start_dir"
+    echo "--------------------------------------------------------"
+
+    find "$start_dir" -type f -name ".envrc" -exec bash -c '
+        # Bash subshell to handle the rename logic
+        file="$1"
+        dir="$(dirname "$file")"
+        new_name=".envrc_disabled"
+        
+        # Check if the target disabled file already exists
+        if [ -e "$dir/$new_name" ]; then
+            echo "Skipping: $file -> Target $new_name already exists."
+        else
+            # Perform the rename
+            mv "$file" "$dir/$new_name"
+            echo "Disabled: $dir"
+        fi
+    ' -- {} \;
+    
+    echo "--------------------------------------------------------"
+    echo "Successfully disabled all project envs."
+}
+
+disable_all_envrcs .
+source $DEV_ENV_DIR/deactivate
+direnv reload
