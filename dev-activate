@@ -10,5 +10,6 @@ export DEV_DIR=${DEV_DIR:="$HOME/dev"}
 export DEV_ENV_DIR="$DEV_DIR/env"
 export ENV_NAME="$(basename "$DEV_DIR")"
 
-add_to_path "$DEV_ENV_DIR"
-export PATH
+# You can add stuff to path here
+# add_to_path "$DEV_ENV_DIR"
+# export PATH

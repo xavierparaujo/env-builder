@@ -8,8 +8,9 @@ remove_from_path() {
     fi
 }
 
-remove_from_path "$PROJECT_ENV_DIR"
-export PATH
+# Remove from path here
+# remove_from_path "$PROJECT_ENV_DIR"
+# export PATH
 
 unset PROJECT_ENV_DIR
 unset PROJECT_DIR

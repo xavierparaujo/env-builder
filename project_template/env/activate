@@ -10,5 +10,6 @@ export PROJECT_DIR="$(pwd)"
 export PROJECT_ENV_DIR="$PROJECT_DIR/env"
 export ENV_NAME="$(basename "$PROJECT_DIR")"
 
-add_to_path "$PROJECT_ENV_DIR"
-export PATH
+# Add to path here
+# add_to_path "$PROJECT_ENV_DIR"
+# export PATH
