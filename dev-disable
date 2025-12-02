@@ -28,4 +28,3 @@ disable_all_envrcs() {
 
 disable_all_envrcs .
 source $DEV_ENV_DIR/deactivate
-direnv reload

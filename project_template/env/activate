@@ -6,8 +6,8 @@ add_to_path() {
     fi
 }
 
-export PROJECT_ENV_DIR="$(dirname "$(readlink -f "$0")")"
-export PROJECT_DIR="$(dirname "$PROJECT_ENV_DIR")"
+export PROJECT_DIR="$(pwd)"
+export PROJECT_ENV_DIR="$PROJECT_DIR/env"
 export ENV_NAME="$(basename "$PROJECT_DIR")"
 
 add_to_path "$PROJECT_ENV_DIR"
