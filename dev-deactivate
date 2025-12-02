@@ -9,8 +9,8 @@ remove_from_path() {
 }
 
 # You can remove elements from PATH here
-# remove_from_path "$DEV_DIR/env"
-# export PATH
+remove_from_path "$DEV_DIR/env"
+export PATH
 
 unset ENV_NAME
 unset DEV_ENV_DIR
