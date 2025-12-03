@@ -2,3 +2,4 @@
 
 cp -a $DEV_ENV_DIR/project_template/. $(pwd)
 mv $(pwd)/.project-envrc $(pwd)/.envrc
+direnv allow
